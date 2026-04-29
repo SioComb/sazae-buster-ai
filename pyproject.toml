@@ -1,0 +1,15 @@
+[project]
+name = "sazae-buster-ai"
+version = "0.1.0"
+description = "サザエさんじゃんけんの過去データを学習し、次回の手を予測するミニ機械学習プロジェクト"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "requests",
+    "beautifulsoup4",
+    "pandas",
+    "scikit-learn",
+]
+
+[tool.uv]
+package = false
