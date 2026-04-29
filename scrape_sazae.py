@@ -47,11 +47,11 @@ def normalize_text(text: str) -> str:
     text = re.sub(r"\s+", " ", text)
     return text.strip()
 
+
 def parse_year_page(html: str, year: int, source_url: str) -> list[dict[str, str]]:
     soup = BeautifulSoup(html, "html.parser")
 
     records: list[dict[str, str]] = []
-    event_no = 1
 
     for tr in soup.find_all("tr"):
         cells = [
@@ -59,17 +59,19 @@ def parse_year_page(html: str, year: int, source_url: str) -> list[dict[str, str
             for td in tr.find_all("td")
         ]
 
-        if len(cells) < 6:
+        # ヘッダー行や想定外の行は飛ばす
+        if len(cells) != 6:
             continue
 
+        # ヘッダー行を飛ばす
         if cells[0] == "月" and cells[1] == "日":
             continue
 
         month_text = cells[0]
         day_text = cells[1]
 
-        # 「サザエさんが実際に出した手」は基本的に後ろから2番目
-        sazae_hand = cells[-2]
+        # 欲しいのは「サザエさんが実際に出した手」
+        sazae_hand = cells[4]
 
         if not month_text.isdigit() or not day_text.isdigit():
             continue
@@ -83,13 +85,10 @@ def parse_year_page(html: str, year: int, source_url: str) -> list[dict[str, str
         records.append(
             {
                 "date": f"{year:04}-{month:02}-{day:02}",
-                "event_no": str(event_no),
                 "hand": sazae_hand,
                 "source_url": source_url,
             }
         )
-
-        event_no += 1
 
     return records
 
